@@ -1,6 +1,7 @@
 'use strict';
 
-// Values from the portfolio's existing team evaluation table; not live results.
+// Historical evaluation_v2 results: single LightFM WARP vs PINLM Engine exp-244. Not live results.
+// Sources and comparison conditions: VIDEO_BACK/tree/pinlm_engine/research/pinlm_engine/results/comparison.json
 const metrics = {
   recall: { label: 'Recall@10', baseline: '0.0461485', combined: '0.0567453', gain: '23.0', max: 0.06 },
   ndcg: { label: 'NDCG@10', baseline: '0.0986371', combined: '0.1164173', gain: '18.0', max: 0.12 },
@@ -19,7 +20,7 @@ function updateMetric(input) {
       document.getElementById(`${series}-bar`).style.width = `${Number(metric[series]) / metric.max * 100}%`;
       document.getElementById(`${series}-value`).textContent = metric[series];
     }
-    document.querySelector('.bar-chart').setAttribute('aria-label', `${metric.label}: 단일 LightFM ${metric.baseline}, 결합 모델 ${metric.combined}. 축 범위 0부터 ${metric.max}.`);
+    document.querySelector('.bar-chart').setAttribute('aria-label', `${metric.label}: 단일 LightFM ${metric.baseline}, PINLM Engine ${metric.combined}. 축 범위 0부터 ${metric.max}.`);
 }
 
 document.querySelectorAll('input[name="metric"]').forEach(input => {

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0e">
-  <meta name="description" content="박현식 — ML 개발자. 추천 시스템 평가, 영상 합성 탐지, 데이터 파이프라인 프로젝트와 구현 내용을 소개합니다.">
+  <meta name="description" content="박현식 — ML 개발자. LightFM·온톨로지 추천 엔진 고도화, 영상 합성 탐지, 데이터 파이프라인 프로젝트와 구현 내용을 소개합니다.">
   <title>박현식 — ML Engineer</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,27 +30,27 @@
   <div class="featured-grid">
     <article class="project-card" id="pinlm" aria-labelledby="pinlm-title">
       <figure class="evaluation project-visual" aria-labelledby="evaluation-title">
-        <figcaption><span class="visual-label" id="evaluation-title">추천 성능 비교</span><span class="visual-meta">팀 오프라인 평가</span></figcaption>
-        <div class="chart-summary" aria-live="polite" aria-atomic="true"><strong id="metric-gain">+23.0<span>%</span></strong><span>기준 모델 대비 상대 개선</span></div>
+        <figcaption><span class="visual-label" id="evaluation-title">추천 성능 비교</span><span class="visual-meta">고정 500명 오프라인 평가</span></figcaption>
+        <div class="chart-summary" aria-live="polite" aria-atomic="true"><strong id="metric-gain">+23.0<span>%</span></strong><span>단일 LightFM(WARP) 대비 상대 개선</span></div>
         <fieldset class="metric-switch"><legend>비교 지표</legend>
           <label><input type="radio" name="metric" value="recall" checked><span>Recall@10</span></label>
           <label><input type="radio" name="metric" value="ndcg"><span>NDCG@10</span></label>
           <label><input type="radio" name="metric" value="hit"><span>Hit Rate@10</span></label>
         </fieldset>
-        <div class="bar-chart" role="img" aria-label="Recall@10: 단일 LightFM 0.0461485, 결합 모델 0.0567453. 축 범위 0부터 0.06.">
+        <div class="bar-chart" role="img" aria-label="Recall@10: 단일 LightFM 0.0461485, PINLM Engine 0.0567453. 축 범위 0부터 0.06.">
           <div class="bar-row"><div class="bar-label"><span>단일 LightFM</span><b id="baseline-value">0.0461485</b></div><div class="bar-track"><div class="bar baseline" id="baseline-bar" style="width:76.9141667%"></div></div></div>
-          <div class="bar-row"><div class="bar-label"><span>결합 모델</span><b id="combined-value">0.0567453</b></div><div class="bar-track"><div class="bar combined" id="combined-bar" style="width:94.5755%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>PINLM Engine</span><b id="combined-value">0.0567453</b></div><div class="bar-track"><div class="bar combined" id="combined-bar" style="width:94.5755%"></div></div></div>
           <div class="chart-axis" aria-hidden="true"><span>0</span><span id="axis-mid">0.03</span><span id="axis-max">0.06</span></div>
         </div>
         <p class="chart-note">0 기준 축 · 선택 지표에 따라 축 범위 변경</p>
       </figure>
-      <div class="project-copy"><div class="project-heading"><h3 id="pinlm-title">PINLM</h3><span class="project-year">2026 · 캡스톤</span></div><p class="project-subtitle">OTT 영화 추천 · 공통 평가 모듈</p><p class="project-description">추천 엔진 간 공통 평가를 구현하고 오픈소스 모델 LightFM 튜닝을 통한 성능 개선을 진행했습니다.</p><div class="project-tags"><span>Data processing</span><span>Recommendation</span></div></div>
+      <div class="project-copy"><div class="project-heading"><h3 id="pinlm-title">PINLM</h3><span class="project-year">2026 · 캡스톤</span></div><p class="project-subtitle">LightFM + Ontology · 추천 엔진 고도화</p><p class="project-description">공통 Top-K 평가를 설계하고, LightFM의 후보 탐색·순서 결정과 온톨로지 보정을 분리해 추천 엔진을 고도화했습니다.</p><div class="project-tags"><span>LightFM</span><span>Ontology</span><span>Evaluation</span></div></div>
       <details class="project-detail"><summary><span>기여 및 평가 조건</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
-        <div class="detail-content"><dl class="fact-list"><div><dt>담당</dt><dd>영화 ID·행동 데이터 정리, 공통 평가 모듈 구현</dd></div><div><dt>평가 조건</dt><dd>MovieLens 20M · 시간순 80/20 분할 · 고정 사용자 500명 · 공통 후보 · 이미 본 영화 제외 · Top 10</dd></div><div><dt>비교</dt><dd>단일 LightFM과 LightFM + 온톨로지 결합 모델</dd></div></dl>
-          <div class="table-scroll"><table class="metrics"><caption>팀 최종 오프라인 평가</caption><thead><tr><th scope="col">지표</th><th scope="col">LightFM</th><th scope="col">결합 모델</th><th scope="col">상대 개선</th></tr></thead><tbody><tr><th scope="row">Recall@10</th><td>0.0461485</td><td>0.0567453</td><td>+23.0%</td></tr><tr><th scope="row">NDCG@10</th><td>0.0986371</td><td>0.1164173</td><td>+18.0%</td></tr><tr><th scope="row">Hit Rate@10</th><td>0.544</td><td>0.668</td><td>+22.8%</td></tr></tbody></table></div>
-          <p class="evidence-note">수치는 팀의 평가 결과입니다. 본인 기여는 데이터 정리와 공통 평가 구현입니다.</p><p class="award-note">강원권 AI·SW 페스티벌 장려상<br>강원대학교 IT대학 졸업작품 경진대회 장려상</p>
+        <div class="detail-content"><dl class="fact-list"><div><dt>담당</dt><dd>영화 ID·행동 데이터 매핑, 공통 평가 설계·구현, LightFM 특징·학습 개선 및 온톨로지 결합·순위 보정 고도화</dd></div><div><dt>평가 조건</dt><dd>MovieLens 20M · 시간순 80/20 분할 · 고정 사용자 500명 · TRAIN 양성 영화 6,436개 공통 후보 · 사용자별 TRAIN-seen 제외 · Top 10</dd></div><div><dt>비교</dt><dd>단일 LightFM(WARP) 대비. implicit(ALS)와의 비교는 코드 문서에 별도 기록.</dd></div></dl>
+          <div class="table-scroll"><table class="metrics"><caption>동일 evaluation_v2 조건의 저장된 평가 결과</caption><thead><tr><th scope="col">지표</th><th scope="col">LightFM</th><th scope="col">PINLM Engine</th><th scope="col">상대 개선</th></tr></thead><tbody><tr><th scope="row">Recall@10</th><td>0.0461485</td><td>0.0567453</td><td>+23.0%</td></tr><tr><th scope="row">NDCG@10</th><td>0.0986371</td><td>0.1164173</td><td>+18.0%</td></tr><tr><th scope="row">Hit Rate@10</th><td>0.544</td><td>0.668</td><td>+22.8%</td></tr></tbody></table></div>
+          <p class="evidence-note">팀의 기존 추천 구조를 계승해 고도화와 평가를 수행했습니다. TRAIN 내부 시간순 fold·다중 seed·paired bootstrap으로 후보를 검증했습니다. 표는 exp-244의 기존 고정 코호트 평가이며, 별도 blind test 결과는 아닙니다.</p><p class="award-note">강원권 AI·SW 페스티벌 장려상<br>강원대학교 IT대학 졸업작품 경진대회 장려상</p>
         </div>
-      </details><div class="project-footer"><span>데이터 · 평가</span><a href="https://github.com/SSAG-amja/VIDEO_BACK/commit/bd68072fe9e9eae0e1509d4d52f5b4cb25ceedbc" target="_blank" rel="noreferrer">구현 코드</a></div>
+      </details><div class="project-footer"><span>추천 모델 고도화 · 평가 설계</span><a href="https://github.com/SSAG-amja/VIDEO_BACK/tree/pinlm_engine/research/pinlm_engine" target="_blank" rel="noreferrer">엔진 코드 · 평가 근거</a></div>
     </article>
     <article class="project-card" id="shield" aria-labelledby="shield-title">
       <figure class="model-visual project-visual" aria-labelledby="model-caption">
